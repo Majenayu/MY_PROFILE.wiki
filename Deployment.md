@@ -15,7 +15,7 @@ The site is deployed at **https://pgayushrai.onrender.com**
    - **Environment:** Node
 5. Add environment variable (optional):
    - `MONGODB_URI` — your MongoDB Atlas connection string
-6. Deploy
+6. Deploy — auto-deploys on every push to `main`
 
 ### Keep-Alive
 
@@ -31,6 +31,13 @@ npm start
 # Open http://localhost:3000
 ```
 
+Or on a custom port:
+
+```bash
+$env:PORT='3001'; node server.js    # PowerShell
+PORT=3001 node server.js            # Linux/Mac
+```
+
 ## Environment Variables
 
 | Variable | Required | Description |
@@ -39,3 +46,23 @@ npm start
 | `MONGODB_URI` | No | MongoDB connection string for live data |
 
 Without `MONGODB_URI`, the portfolio works with local fallback data defined in `portfolio/app.js`.
+
+## What Gets Served
+
+| Route | Content |
+|-------|---------|
+| `/` | `portfolio/index.html` |
+| `/portfolio/*` | Static CSS, JS, OG image |
+| `/attached_assets/*` | Videos, images |
+| `/api/projects` | Projects from MongoDB (or empty array) |
+| `/api/achievements` | Achievements from MongoDB (or empty array) |
+| `/health` | Health check (used by auto-ping) |
+
+## External Services
+
+| Service | Purpose | Required |
+|---------|---------|----------|
+| Render | Hosting | Yes |
+| MongoDB Atlas | Live data enrichment | No |
+| Formspree | Contact form submissions | No (falls back gracefully) |
+| Canva | Resume hosting | No (just an external link) |
